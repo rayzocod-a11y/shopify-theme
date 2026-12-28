@@ -1,6 +1,7 @@
 
-<div class="landing-entry" aria-hidden="true">
+{% if request.page_type == 'index' %}
 
+<div class="landing-entry" id="landing-entry" aria-hidden="true">
   <img
     src="{{ 'logo-animation.gif' | asset_url }}"
     alt=""
@@ -9,7 +10,6 @@
     height="300"
     loading="eager"
   >
-
 </div>
 
 <style>
@@ -23,11 +23,8 @@
     width: 100%;
     height: 100vh;
     height: 100dvh;
-    background: #000000;
+    background: #000;
     overflow: hidden;
-
-    pointer-events: none;
-    animation: splash-exit 2s ease forwards;
   }
 
   .landing-entry__logo {
@@ -37,31 +34,113 @@
     max-width: 75vw;
     max-height: 75vw;
     object-fit: contain;
+    transform-origin: top left;
   }
 
-  @keyframes splash-exit {
-    0% {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    75% {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    100% {
-      opacity: 0;
-      visibility: hidden;
-    }
+  html.landing-entry-active #header-component .header-logo {
+    opacity: 0 !important;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .landing-entry {
-      animation-duration: 0.5s;
-    }
+  #header-component .header-logo {
+    transition: opacity 0.2s ease;
   }
 </style>
+
+<script>
+(() => {
+  const overlay = document.getElementById('landing-entry');
+  if (!overlay) return;
+
+  const logo = overlay.querySelector('.landing-entry__logo');
+  const storageKey = 'brandSplashPlayed';
+  const isDesignMode = window.Shopify?.designMode;
+
+  if (!isDesignMode) {
+    try {
+      if (sessionStorage.getItem(storageKey) === '1') {
+        overlay.remove();
+        return;
+      }
+
+      sessionStorage.setItem(storageKey, '1');
+    } catch (error) {
+      // Continue without session storage.
+    }
+  }
+
+  document.documentElement.classList.add('landing-entry-active');
+
+  const target = document.querySelector(
+    '#header-component .header-logo'
+  );
+
+  const removeSplash = () => {
+    overlay.remove();
+    document.documentElement.classList.remove('landing-entry-active');
+  };
+
+  if (!target || !logo) {
+    overlay.animate(
+      [{ opacity: 1 }, { opacity: 0 }],
+      { duration: 400, delay: 1400, fill: 'forwards' }
+    ).finished.then(removeSplash);
+
+    return;
+  }
+
+  const start = logo.getBoundingClientRect();
+  const end = target.getBoundingClientRect();
+
+  const x = end.left - start.left;
+  const y = end.top - start.top;
+  const scaleX = end.width / start.width;
+  const scaleY = end.height / start.height;
+
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  const duration = reducedMotion ? 500 : 1500;
+  const fadeDuration = reducedMotion ? 300 : 450;
+
+  const logoAnimation = logo.animate(
+    [
+      {
+        transform: 'translate(0px, 0px) scale(1, 1)'
+      },
+      {
+        transform: `translate(${x}px, ${y}px) scale(${scaleX}, ${scaleY})`
+      }
+    ],
+    {
+      duration,
+      easing: 'cubic-bezier(0.22, 0.8, 0.25, 1)',
+      fill: 'forwards'
+    }
+  );
+
+  const backgroundAnimation = overlay.animate(
+    [
+      { opacity: 1 },
+      { opacity: 0 }
+    ],
+    {
+      duration: fadeDuration,
+      delay: Math.max(0, duration - fadeDuration),
+      easing: 'ease',
+      fill: 'forwards'
+    }
+  );
+
+  Promise.all([
+    logoAnimation.finished,
+    backgroundAnimation.finished
+  ]).then(removeSplash);
+
+})();
+</script>
+
+{% endif %}
 
 {% schema %}
 {
