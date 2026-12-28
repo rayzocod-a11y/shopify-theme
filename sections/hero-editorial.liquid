@@ -1,0 +1,488 @@
+
+{% liquid
+  assign hero_image = section.settings.image
+  assign mobile_image = section.settings.mobile_image
+%}
+
+<section
+  id="HeroEditorial-{{ section.id }}"
+  class="hero-editorial"
+  style="
+    --hero-height-desktop: {{ section.settings.desktop_height }};
+    --hero-height-mobile: {{ section.settings.mobile_height }};
+    --hero-overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    --hero-content-width: {{ section.settings.content_width }}%;
+  "
+>
+  <div class="hero-editorial__media">
+    {% if hero_image != blank %}
+      <picture>
+        {% if mobile_image != blank %}
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ mobile_image | image_url: width: 1200 }}"
+          >
+        {% endif %}
+
+        <img
+          src="{{ hero_image | image_url: width: 2400 }}"
+          srcset="
+            {{ hero_image | image_url: width: 750 }} 750w,
+            {{ hero_image | image_url: width: 1100 }} 1100w,
+            {{ hero_image | image_url: width: 1600 }} 1600w,
+            {{ hero_image | image_url: width: 2000 }} 2000w,
+            {{ hero_image | image_url: width: 2400 }} 2400w
+          "
+          sizes="100vw"
+          alt="{{ hero_image.alt | escape }}"
+          width="{{ hero_image.width }}"
+          height="{{ hero_image.height }}"
+          fetchpriority="high"
+        >
+      </picture>
+    {% else %}
+      <div class="hero-editorial__placeholder">
+        {{ 'lifestyle-2' | placeholder_svg_tag }}
+        <p>Choisissez une image pour votre bannière</p>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="hero-editorial__overlay"></div>
+
+  <div class="hero-editorial__inner">
+
+    {% if section.settings.show_top_details %}
+      <div class="hero-editorial__top-details">
+        <span>{{ section.settings.top_left }}</span>
+        <span>{{ section.settings.top_right }}</span>
+      </div>
+    {% endif %}
+
+    <div class="hero-editorial__content">
+      {% if section.settings.eyebrow != blank %}
+        <p class="hero-editorial__eyebrow">
+          {{ section.settings.eyebrow | escape }}
+        </p>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h1 class="hero-editorial__heading">
+          {{ section.settings.heading | escape | newline_to_br }}
+        </h1>
+      {% endif %}
+
+      {% if section.settings.description != blank %}
+        <div class="hero-editorial__description">
+          {{ section.settings.description | escape | newline_to_br }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.button_label != blank or section.settings.second_button_label != blank %}
+        <div class="hero-editorial__buttons">
+          {% if section.settings.button_label != blank %}
+            <a
+              class="hero-editorial__button hero-editorial__button--primary"
+              href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
+            >
+              {{ section.settings.button_label | escape }}
+              <span aria-hidden="true">↗</span>
+            </a>
+          {% endif %}
+
+          {% if section.settings.second_button_label != blank %}
+            <a
+              class="hero-editorial__button hero-editorial__button--secondary"
+              href="{{ section.settings.second_button_link | default: routes.root_url }}"
+            >
+              {{ section.settings.second_button_label | escape }}
+              <span aria-hidden="true">↗</span>
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if section.settings.show_bottom_details %}
+      <div class="hero-editorial__bottom-details">
+        <span>{{ section.settings.bottom_left }}</span>
+        <span>{{ section.settings.bottom_right }}</span>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+  #HeroEditorial-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    height: var(--hero-height-desktop);
+    min-height: 500px;
+    overflow: hidden;
+    background: #111;
+    color: #fff;
+    isolation: isolate;
+  }
+
+  #HeroEditorial-{{ section.id }} .hero-editorial__media,
+  #HeroEditorial-{{ section.id }} .hero-editorial__media picture,
+  #HeroEditorial-{{ section.id }} .hero-editorial__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #HeroEditorial-{{ section.id }} .hero-editorial__media img {
+    display: block;
+    object-fit: cover;
+    object-position: {{ hero_image.presentation.focal_point | default: '50% 50%' }};
+  }
+
+  #HeroEditorial-{{ section.id }} .hero-editorial__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        0deg,
+        rgba(0, 0, 0, var(--hero-overlay-opacity)) 0%,
+        rgba(0, 0, 0, calc(var(--hero-overlay-opacity) * 0.35)) 45%,
+        rgba(0, 0, 0, calc(var(--hero-overlay-opacity) * 0.5)) 100%
+      );
+  }
+
+  #HeroEditorial-{{ section.id }} .hero-editorial__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    padding: 125px 5vw 42px;
+    box-sizing: border-box;
+  }
+
+  #HeroEditorial-{{ section.id }} .hero-editorial__top-details,
+  #HeroEditorial-{{ section.id }} .hero-editorial__bottom-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    font-family: var(--font-body-family);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  #HeroEditorial-{{ section.id }} .hero-editorial__content {
+    width: var(--hero-content-width);
+    max-width: 750px;
+    margin-top: auto;
+    margin-bottom: auto;
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  #HeroEditorial-{{ section.id }} .hero-editorial__eyebrow {
+    margin: 0 0 18px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  #HeroEditorial-{{ section.id }} .hero-editorial__heading {
+    margin: 0;
+    font-family: var(--font-heading-family);
+    font-size: clamp(42px, 7vw, 100px);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+  }
+
+  #HeroEditorial-{{ section.id }} .hero-editorial__description {
+    max-width: 440px;
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+  }
+
+  #HeroEditorial-{{ section.id }} .hero-editorial__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  #HeroEditorial-{{ section.id }} .hero-editorial__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    min-height: 46px;
+    padding: 0 20px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+
+  #HeroEditorial-{{ section.id }} .hero-editorial__button--primary {
+    color: #111;
+    background: #fff;
+    border: 1px solid #fff;
+  }
+
+  #HeroEditorial-{{ section.id }} .hero-editorial__button--primary:hover {
+    color: #fff;
+    background: transparent;
+  }
+
+  #HeroEditorial-{{ section.id }} .hero-editorial__button--secondary {
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+  }
+
+  #HeroEditorial-{{ section.id }} .hero-editorial__button--secondary:hover {
+    color: #111;
+    background: #fff;
+    border-color: #fff;
+  }
+
+  #HeroEditorial-{{ section.id }} .hero-editorial__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    color: #fff;
+    background: #252525;
+  }
+
+  #HeroEditorial-{{ section.id }} .hero-editorial__placeholder svg {
+    width: 35%;
+    height: 35%;
+    opacity: 0.4;
+  }
+
+  @media screen and (max-width: 749px) {
+    #HeroEditorial-{{ section.id }} {
+      height: var(--hero-height-mobile);
+      min-height: 520px;
+    }
+
+    #HeroEditorial-{{ section.id }} .hero-editorial__inner {
+      padding: 105px 22px 25px;
+    }
+
+    #HeroEditorial-{{ section.id }} .hero-editorial__top-details,
+    #HeroEditorial-{{ section.id }} .hero-editorial__bottom-details {
+      font-size: 8px;
+      letter-spacing: 0.1em;
+    }
+
+    #HeroEditorial-{{ section.id }} .hero-editorial__content {
+      width: 100%;
+      padding-top: 35px;
+      padding-bottom: 35px;
+    }
+
+    #HeroEditorial-{{ section.id }} .hero-editorial__heading {
+      font-size: clamp(40px, 12vw, 66px);
+    }
+
+    #HeroEditorial-{{ section.id }} .hero-editorial__description {
+      max-width: 320px;
+      font-size: 12px;
+    }
+
+    #HeroEditorial-{{ section.id }} .hero-editorial__buttons {
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    #HeroEditorial-{{ section.id }} .hero-editorial__button {
+      min-height: 42px;
+      padding: 0 14px;
+      gap: 14px;
+      font-size: 9px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hero éditorial",
+  "tag": "section",
+  "class": "section-hero-editorial",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image principale"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Image mobile (facultatif)"
+    },
+    {
+      "type": "header",
+      "content": "Dimensions"
+    },
+    {
+      "type": "select",
+      "id": "desktop_height",
+      "label": "Hauteur sur ordinateur",
+      "options": [
+        { "value": "65vh", "label": "65 % de l'écran" },
+        { "value": "75vh", "label": "75 % de l'écran" },
+        { "value": "85vh", "label": "85 % de l'écran" },
+        { "value": "100vh", "label": "Plein écran" }
+      ],
+      "default": "85vh"
+    },
+    {
+      "type": "select",
+      "id": "mobile_height",
+      "label": "Hauteur sur mobile",
+      "options": [
+        { "value": "65svh", "label": "65 % de l'écran" },
+        { "value": "75svh", "label": "75 % de l'écran" },
+        { "value": "85svh", "label": "85 % de l'écran" },
+        { "value": "100svh", "label": "Plein écran" }
+      ],
+      "default": "85svh"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Assombrissement de l'image",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Largeur du bloc de texte",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 75
+    },
+    {
+      "type": "header",
+      "content": "Détails supérieurs"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_top_details",
+      "label": "Afficher les détails supérieurs",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "top_left",
+      "label": "Texte à gauche",
+      "default": "INDEPENDENT DESIGN / 2027"
+    },
+    {
+      "type": "text",
+      "id": "top_right",
+      "label": "Texte à droite",
+      "default": "COLLECTION 001"
+    },
+    {
+      "type": "header",
+      "content": "Contenu principal"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Petit texte au-dessus du titre",
+      "default": "THE FIRST CHAPTER"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Grand titre",
+      "default": "NEW PERSPECTIVE."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "A new vision. A new direction. Discover our first collection."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texte du premier bouton",
+      "default": "DISCOVER THE COLLECTION"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Lien du premier bouton"
+    },
+    {
+      "type": "text",
+      "id": "second_button_label",
+      "label": "Texte du deuxième bouton",
+      "default": "OUR WORLD"
+    },
+    {
+      "type": "url",
+      "id": "second_button_link",
+      "label": "Lien du deuxième bouton"
+    },
+    {
+      "type": "header",
+      "content": "Détails inférieurs"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bottom_details",
+      "label": "Afficher les détails inférieurs",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "bottom_left",
+      "label": "Texte en bas à gauche",
+      "default": "DESIGNED TO STAND APART"
+    },
+    {
+      "type": "text",
+      "id": "bottom_right",
+      "label": "Texte en bas à droite",
+      "default": "SCROLL TO EXPLORE ↓"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero éditorial"
+    }
+  ]
+}
+{% endschema %}
