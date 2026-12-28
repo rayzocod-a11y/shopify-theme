@@ -9,6 +9,30 @@
  */
 {
   "sections": {
+    "hero_editorial_tNpa6d": {
+      "type": "hero-editorial",
+      "name": "Hero éditorial",
+      "settings": {
+        "image": "shopify://shop_images/7D2E5EF1-E849-4369-AD83-B4E1578F7108.png",
+        "desktop_height": "85vh",
+        "mobile_height": "85svh",
+        "overlay_opacity": 30,
+        "content_width": 75,
+        "show_top_details": false,
+        "top_left": "INDEPENDENT DESIGN / 2027",
+        "top_right": "COLLECTION 001",
+        "eyebrow": "THE FIRST CHAPTER",
+        "heading": "DROP 1",
+        "description": "A new vision. A new direction. Discover our first collection.",
+        "button_label": "DISCOVER THE COLLECTION",
+        "button_link": "",
+        "second_button_label": "OUR WORLD",
+        "second_button_link": "",
+        "show_bottom_details": false,
+        "bottom_left": "DESIGNED TO STAND APART",
+        "bottom_right": "SCROLL TO EXPLORE ↓"
+      }
+    },
     "hero_jVaWmY": {
       "type": "hero",
       "blocks": {
@@ -92,30 +116,6 @@
         "reflection_opacity": 75,
         "padding-block-start": 100,
         "padding-block-end": 72
-      }
-    },
-    "hero_editorial_tNpa6d": {
-      "type": "hero-editorial",
-      "name": "Hero éditorial",
-      "settings": {
-        "image": "shopify://shop_images/50C4C0B8-D8B5-4C87-88C2-8A946E85D0D8.png",
-        "desktop_height": "85vh",
-        "mobile_height": "85svh",
-        "overlay_opacity": 30,
-        "content_width": 75,
-        "show_top_details": false,
-        "top_left": "INDEPENDENT DESIGN / 2027",
-        "top_right": "COLLECTION 001",
-        "eyebrow": "THE FIRST CHAPTER",
-        "heading": "DROP 1",
-        "description": "A new vision. A new direction. Discover our first collection.",
-        "button_label": "DISCOVER THE COLLECTION",
-        "button_link": "",
-        "second_button_label": "OUR WORLD",
-        "second_button_link": "",
-        "show_bottom_details": false,
-        "bottom_left": "DESIGNED TO STAND APART",
-        "bottom_right": "SCROLL TO EXPLORE ↓"
       }
     },
     "product_list_fa6P9H": {
