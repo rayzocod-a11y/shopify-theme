@@ -104,7 +104,7 @@
         "mobile_height": "85svh",
         "overlay_opacity": 30,
         "content_width": 75,
-        "show_top_details": true,
+        "show_top_details": false,
         "top_left": "INDEPENDENT DESIGN / 2027",
         "top_right": "COLLECTION 001",
         "eyebrow": "THE FIRST CHAPTER",
@@ -114,7 +114,7 @@
         "button_link": "",
         "second_button_label": "OUR WORLD",
         "second_button_link": "",
-        "show_bottom_details": true,
+        "show_bottom_details": false,
         "bottom_left": "DESIGNED TO STAND APART",
         "bottom_right": "SCROLL TO EXPLORE ↓"
       }
