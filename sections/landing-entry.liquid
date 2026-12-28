@@ -100,10 +100,11 @@
     '(prefers-reduced-motion: reduce)'
   ).matches;
 
-  const duration = reducedMotion ? 500 : 1500;
-  const fadeDuration = reducedMotion ? 300 : 450;
+    const holdDuration = 1800;
+  const duration = reducedMotion ? 500 : 1000;
+  const fadeDuration = 450;
 
-  const logoAnimation = logo.animate(
+    const logoAnimation = logo.animate(
     [
       {
         transform: 'translate(0px, 0px) scale(1, 1)'
@@ -114,6 +115,7 @@
     ],
     {
       duration,
+      delay: holdDuration,
       easing: 'cubic-bezier(0.22, 0.8, 0.25, 1)',
       fill: 'forwards'
     }
@@ -125,8 +127,8 @@
       { opacity: 0 }
     ],
     {
-      duration: fadeDuration,
-      delay: Math.max(0, duration - fadeDuration),
+            duration: fadeDuration,
+      delay: holdDuration + duration - fadeDuration,
       easing: 'ease',
       fill: 'forwards'
     }
