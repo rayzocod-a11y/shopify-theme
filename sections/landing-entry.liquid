@@ -1,43 +1,15 @@
 
-<div class="landing-entry">
+<div class="landing-entry" aria-hidden="true">
 
-  <!-- Logo animé -->
   <img
     src="{{ 'logo-animation.gif' | asset_url }}"
-    alt="Logo"
+    alt=""
     class="landing-entry__logo"
     width="300"
     height="300"
     loading="eager"
   >
 
-  <!-- Réseaux sociaux -->
-  <div class="landing-entry__socials">
-
-    <!-- Instagram -->
-    <span class="social-icon" aria-label="Instagram">
-      <svg viewBox="0 0 24 24" fill="none">
-        <rect x="3" y="3" width="18" height="18" rx="5"
-          stroke="currentColor" stroke-width="1.8"/>
-        <circle cx="12" cy="12" r="4"
-          stroke="currentColor" stroke-width="1.8"/>
-        <circle cx="17.5" cy="6.8" r="1"
-          fill="currentColor"/>
-      </svg>
-    </span>
-
-    <!-- TikTok -->
-    <span class="social-icon" aria-label="TikTok">
-      <svg viewBox="0 0 24 24" fill="none">
-        <path d="M14 3v11.2a4 4 0 1 1-3.5-3.96V14a1.8 1.8 0 1 0 1.8 1.8V3h3.1c.3 2.3 1.6 3.8 3.6 4.3v3.1A8 8 0 0 1 14 8.2"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"/>
-      </svg>
-    </span>
-
-  </div>
 </div>
 
 <style>
@@ -53,6 +25,9 @@
     height: 100dvh;
     background: #000000;
     overflow: hidden;
+
+    pointer-events: none;
+    animation: splash-exit 2s ease forwards;
   }
 
   .landing-entry__logo {
@@ -64,49 +39,26 @@
     object-fit: contain;
   }
 
-  .landing-entry__socials {
-    position: absolute;
-    bottom: 45px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 30px;
-  }
-
-  .social-icon {
-    width: 27px;
-    height: 27px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #bfc1c4;
-    cursor: default;
-    transition: color 0.3s ease, transform 0.3s ease, filter 0.3s ease;
-    filter: drop-shadow(0 0 2px rgba(220, 220, 230, 0.25));
-  }
-
-  .social-icon svg {
-    width: 100%;
-    height: 100%;
-  }
-
-  .social-icon:hover {
-    color: #ffffff;
-    transform: scale(1.12);
-    filter: drop-shadow(0 0 6px rgba(220, 220, 230, 0.65));
-  }
-
-  @media screen and (max-width: 600px) {
-    .landing-entry__socials {
-      bottom: 35px;
-      gap: 26px;
+  @keyframes splash-exit {
+    0% {
+      opacity: 1;
+      visibility: visible;
     }
 
-    .social-icon {
-      width: 25px;
-      height: 25px;
+    75% {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .landing-entry {
+      animation-duration: 0.5s;
     }
   }
 </style>
