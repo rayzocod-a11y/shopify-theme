@@ -274,7 +274,14 @@
         >
           {% assign class = 'overflow-menu' | append: background_color_classes %}
 
-          {{ children }}
+          {% render 'overflow-list',
+  class: class,
+  ref: 'overflowMenu',
+  children: children,
+  minimum-items: 2,
+  data-testid: 'header-menu-overflow-list',
+  attributes: 'data-skip-node-update'
+%}
         </nav>
 
       </div>
