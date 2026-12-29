@@ -1915,7 +1915,7 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   flex-direction: column;
   justify-content: flex-start;
   gap: 0;
-
+  
   padding: 65px 25px 20px;
 
   background: #050505;
@@ -1937,12 +1937,16 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 .header-utility-menu__close {
   position: absolute;
   top: 15px;
-  right: 20px;
+  left: 25px;
+  right: auto;
+  z-index: 10001;
+
   border: 0;
   background: transparent;
   color: white;
   font-size: 30px;
   font-weight: 200;
+  line-height: 1;
   cursor: pointer;
 }
 
