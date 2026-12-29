@@ -6,13 +6,23 @@
   {% render 'text', fallback_text: product_title, block: block %}
 {% else %}
   {% assign product_title = '<p role="heading" aria-level="3">' | append: closest.product.title | append: '</p>' %}
+<div class="product-card-title-row">
   <a
-    class="contents user-select-text"
+    class="contents user-select-text product-card-title-row__title"
     ref="productTitleLink"
     href="{{ closest.product.url }}"
   >
     {% render 'text', fallback_text: product_title, block: block %}
   </a>
+
+  {% if closest.product.available and settings.quick_add %}
+    {% render 'quick-add',
+      product: closest.product,
+      section_id: section.id,
+      shared_form: true
+    %}
+  {% endif %}
+</div>
 {% endif %}
 
 {% schema %}
