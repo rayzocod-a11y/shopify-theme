@@ -14,8 +14,9 @@
       "name": "Hero éditorial",
       "settings": {
         "image": "shopify://shop_images/50C4C0B8-D8B5-4C87-88C2-8A946E85D0D8_0ca930a0-9f49-459c-8764-a53a92f2ded2.png",
+        "mobile_image": "shopify://shop_images/825f0d12-fdf0-459f-8c31-8028e2879b91.gif",
         "desktop_height": "85vh",
-        "mobile_height": "85svh",
+        "mobile_height": "100svh",
         "overlay_opacity": 30,
         "content_width": 75,
         "show_top_details": false,
