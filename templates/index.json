@@ -15,7 +15,7 @@
       "settings": {
         "image": "shopify://shop_images/50C4C0B8-D8B5-4C87-88C2-8A946E85D0D8_0ca930a0-9f49-459c-8764-a53a92f2ded2.png",
         "desktop_height": "85vh",
-        "mobile_height": "85svh",
+        "mobile_height": "100svh",
         "overlay_opacity": 30,
         "content_width": 75,
         "show_top_details": false,
