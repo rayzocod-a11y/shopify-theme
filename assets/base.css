@@ -1970,3 +1970,16 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 .header-utility-menu__trigger span {
   background-color: currentColor !important;
 }
+/* TEST : neutraliser les décorations du lien Home */
+.menu-list__link--active {
+  background-image: none !important;
+  list-style: none !important;
+}
+
+.menu-list__link--active::before,
+.menu-list__link--active::after,
+.menu-list__link-title::before,
+.menu-list__link-title::after {
+  content: none !important;
+  display: none !important;
+}
