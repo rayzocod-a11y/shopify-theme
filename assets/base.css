@@ -1970,3 +1970,9 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 .header-utility-menu__trigger span {
   background-color: currentColor !important;
 }
+/* TEST : suppression du chevron près de Home */
+.menu-list__link--active::before,
+.menu-list__link--active::after {
+  content: none !important;
+  display: none !important;
+}
