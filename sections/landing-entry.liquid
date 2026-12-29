@@ -161,18 +161,17 @@
       );
 
       const backgroundAnimation = background.animate(
-        [
-          { opacity: 1 },
-          { opacity: 1 },
-          { opacity: 0 }
-        ],
-        {
-          duration: fadeDuration,
-          delay: holdDuration + duration,
-          easing: 'ease',
-          fill: 'forwards'
-        }
-      );
+  [
+    { opacity: 1 },
+    { opacity: 0 }
+  ],
+  {
+    duration: fadeDuration,
+    delay: holdDuration + duration - fadeDuration,
+    easing: 'ease',
+    fill: 'forwards'
+  }
+);
 
       Promise.all([
         logoAnimation.finished,
