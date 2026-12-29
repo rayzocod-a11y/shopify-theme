@@ -2036,23 +2036,61 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
     visibility: visible !important;
     z-index: 10002 !important;
   }
-
+/* QUICK ADD — présentation générale */
+.product-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
 }
+
 .product-card-title-row .quick-add {
   display: flex !important;
+  align-items: center;
+  justify-content: center;
+  position: relative !important;
+  flex: 0 0 auto;
   opacity: 1 !important;
   visibility: visible !important;
-  position: relative !important;
 }
 
 .product-card-title-row .quick-add__button {
   display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  padding: 0 !important;
+  border: 1px solid currentColor !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: #ffffff !important;
   opacity: 1 !important;
   visibility: visible !important;
+  cursor: pointer;
 }
 
+.product-card-title-row .quick-add__button svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* QUICK ADD — adaptation mobile */
 @media screen and (max-width: 749px) {
-  .product-card-title-row .quick-add {
-    display: flex !important;
+  .product-card-title-row {
+    gap: 8px;
+  }
+
+  .product-card-title-row .quick-add__button {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+  }
+
+  .product-card-title-row .quick-add__button svg {
+    width: 14px;
+    height: 14px;
   }
 }
