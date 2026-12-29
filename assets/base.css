@@ -1971,18 +1971,22 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 
 /* Couleur automatique des deux barres selon le header Horizon */
 
-.header-utility-menu__trigger {
-  color: var(--color-foreground) !important;
+/* Masquer les trois barres quand le volet est ouvert */
+.header-utility-menu.is-open .header-utility-menu__trigger {
+  visibility: hidden !important;
 }
 
-.header-utility-menu__trigger span {
-  background-color: currentColor !important;
+/* Croix indépendante dans le volet */
+.header-utility-menu__panel .header-utility-menu__close {
+  position: absolute !important;
+  top: 15px !important;
+  left: 25px !important;
+  right: auto !important;
+  visibility: visible !important;
+  display: block !important;
+  z-index: 10002 !important;
 }
 
-.header-utility-menu__trigger span {
-  background-color: currentColor !important;
-}
-/* TEST : neutraliser les décorations du lien Home */
 .menu-list__link--active {
   background-image: none !important;
   list-style: none !important;
