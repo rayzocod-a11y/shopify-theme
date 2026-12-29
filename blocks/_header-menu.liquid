@@ -224,6 +224,13 @@
             class="header-utility-menu__panel"
             id="HeaderUtilityPanel-{{ block.id }}"
           >
+          <button
+  type="button"
+  class="header-utility-menu__close"
+  aria-label="Fermer le menu"
+>
+  ×
+</button>
             <a href="/pages/contact">CONTACT</a>
 
             <div class="header-utility-menu__language">
@@ -302,6 +309,11 @@
             menu.classList.remove('is-open');
             trigger.setAttribute('aria-expanded', 'false');
           };
+          const closeButton = menu.querySelector('.header-utility-menu__close');
+
+if (closeButton) {
+  closeButton.addEventListener('click', closeMenu);
+}
 
           trigger.addEventListener('click', (event) => {
             event.stopPropagation();
