@@ -25,7 +25,10 @@
     width: 100%;
     height: 100vh;
     height: 100dvh;
-    background: #000;
+
+    /* IMPORTANT : le parent doit rester transparent */
+    background: transparent;
+
     overflow: hidden;
   }
 
@@ -36,6 +39,7 @@
     background: #000;
     z-index: 0;
     pointer-events: none;
+    opacity: 1;
   }
 
   .landing-entry__logo {
@@ -71,6 +75,8 @@
   if (!overlay) return;
 
   const logo = overlay.querySelector('.landing-entry__logo');
+  const background = overlay.querySelector('.landing-entry__background');
+
   const storageKey = 'brandSplashPlayed';
   const isDesignMode = window.Shopify?.designMode;
 
@@ -89,7 +95,6 @@
 
   document.documentElement.classList.add('landing-entry-active');
 
-  // Cible directement l'image du header.
   const target = document.querySelector(
     '#header-component .header-logo__image'
   );
@@ -97,22 +102,25 @@
   const removeSplash = () => {
     document.documentElement.classList.remove('landing-entry-active');
 
-    // Laisse le temps au logo du header de reprendre sa place.
     setTimeout(() => {
       overlay.remove();
     }, 220);
   };
 
-  if (!target || !logo) {
-    overlay.animate(
+  if (!target || !logo || !background) {
+    background.animate(
       [{ opacity: 1 }, { opacity: 0 }],
-      { duration: 400, delay: 1400, fill: 'forwards' }
+      {
+        duration: 1000,
+        delay: 1800,
+        easing: 'linear',
+        fill: 'forwards'
+      }
     ).finished.then(removeSplash);
 
     return;
   }
 
-  // Attend que la mise en page soit stabilisée.
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       const start = logo.getBoundingClientRect();
@@ -123,9 +131,7 @@
         return;
       }
 
-      // Échelle uniforme pour conserver les proportions.
       const scale = end.width / start.width;
-
       const x = end.left - start.left;
       const y = end.top - start.top;
 
@@ -135,14 +141,11 @@
 
       const holdDuration = 1800;
       const duration = reducedMotion ? 500 : 1000;
-      const fadeDuration = 450;
 
-      // Animation du logo.
+      // Le logo rejoint le logo de l'en-tête.
       const logoAnimation = logo.animate(
         [
-          {
-            transform: 'translate(0px, 0px) scale(1)'
-          },
+          { transform: 'translate(0px, 0px) scale(1)' },
           {
             transform: `translate(${x}px, ${y}px) scale(${scale})`
           }
@@ -155,23 +158,19 @@
         }
       );
 
-      // Disparition du fond noir uniquement à la fin.
-      const background = overlay.querySelector(
-        '.landing-entry__background'
-      );
-
+      // Le fond disparaît exactement pendant le déplacement du logo.
       const backgroundAnimation = background.animate(
-  [
-    { opacity: 1 },
-    { opacity: 0 }
-  ],
-  {
-    duration: duration,
-    delay: holdDuration,
-    easing: 'linear',
-    fill: 'forwards'
-  }
-);
+        [
+          { opacity: 1 },
+          { opacity: 0 }
+        ],
+        {
+          duration,
+          delay: holdDuration,
+          easing: 'linear',
+          fill: 'forwards'
+        }
+      );
 
       Promise.all([
         logoAnimation.finished,
