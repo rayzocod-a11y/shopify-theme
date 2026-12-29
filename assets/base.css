@@ -1901,7 +1901,7 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 /* MENU LATERAL COMPACT COULISSANT */
 .header-utility-menu__panel {
   position: fixed !important;
-  top: 85px !important;
+  top: 0 !important;
   left: 0 !important;
   bottom: auto !important;
   z-index: 9999 !important;
