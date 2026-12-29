@@ -76,8 +76,9 @@
 
   document.documentElement.classList.add('landing-entry-active');
 
+  // On cible directement l'image du header.
   const target = document.querySelector(
-    '#header-component .header-logo'
+    '#header-component .header-logo__image'
   );
 
   const removeSplash = () => {
@@ -94,63 +95,67 @@
     return;
   }
 
-  // Attend que la mise en page soit stabilisée avant de calculer la trajectoire.
+  // Attend que les dimensions soient correctement calculées.
   requestAnimationFrame(() => {
-    const start = logo.getBoundingClientRect();
-    const end = target.getBoundingClientRect();
+    requestAnimationFrame(() => {
+      const start = logo.getBoundingClientRect();
+      const end = target.getBoundingClientRect();
 
-    if (!start.width || !start.height || !end.width || !end.height) {
-      removeSplash();
-      return;
-    }
+      if (!start.width || !end.width) {
+        removeSplash();
+        return;
+      }
 
-    const x = end.left - start.left;
-    const y = end.top - start.top;
-    const scaleX = end.width / start.width;
-    const scaleY = end.height / start.height;
+      // Échelle uniforme pour ne jamais déformer le logo.
+      const scale = end.width / start.width;
 
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
+      // Alignement du coin supérieur gauche de l'image.
+      const x = end.left - start.left;
+      const y = end.top - start.top;
 
-    const holdDuration = 1800;
-    const duration = reducedMotion ? 500 : 1000;
-    const fadeDuration = 450;
+      const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
 
-    const logoAnimation = logo.animate(
-      [
+      const holdDuration = 1800;
+      const duration = reducedMotion ? 500 : 1000;
+      const fadeDuration = 450;
+
+      const logoAnimation = logo.animate(
+        [
+          {
+            transform: 'translate(0px, 0px) scale(1)'
+          },
+          {
+            transform: `translate(${x}px, ${y}px) scale(${scale})`
+          }
+        ],
         {
-          transform: 'translate(0px, 0px) scale(1, 1)'
-        },
-        {
-          transform: `translate(${x}px, ${y}px) scale(${scaleX}, ${scaleY})`
+          duration,
+          delay: holdDuration,
+          easing: 'cubic-bezier(0.22, 0.8, 0.25, 1)',
+          fill: 'forwards'
         }
-      ],
-      {
-        duration,
-        delay: holdDuration,
-        easing: 'cubic-bezier(0.22, 0.8, 0.25, 1)',
-        fill: 'forwards'
-      }
-    );
+      );
 
-    const backgroundAnimation = overlay.animate(
-      [
-        { opacity: 1 },
-        { opacity: 0 }
-      ],
-      {
-        duration: fadeDuration,
-        delay: holdDuration + duration - fadeDuration,
-        easing: 'ease',
-        fill: 'forwards'
-      }
-    );
+      const backgroundAnimation = overlay.animate(
+        [
+          { opacity: 1 },
+          { opacity: 0 }
+        ],
+        {
+          duration: fadeDuration,
+          delay: holdDuration + duration - fadeDuration,
+          easing: 'ease',
+          fill: 'forwards'
+        }
+      );
 
-    Promise.all([
-      logoAnimation.finished,
-      backgroundAnimation.finished
-    ]).then(removeSplash);
+      Promise.all([
+        logoAnimation.finished,
+        backgroundAnimation.finished
+      ]).then(removeSplash);
+    });
   });
 
 })();
