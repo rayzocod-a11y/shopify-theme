@@ -82,9 +82,10 @@
   );
 
   const removeSplash = () => {
-    overlay.remove();
-    document.documentElement.classList.remove('landing-entry-active');
-  };
+  overlay.remove();
+  document.documentElement.classList.remove('landing-entry-active');
+  target.style.opacity = '1';
+};
 
   if (!target || !logo) {
     overlay.animate(
