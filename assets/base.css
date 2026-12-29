@@ -2038,3 +2038,21 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   }
 
 }
+.product-card-title-row .quick-add {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: relative !important;
+}
+
+.product-card-title-row .quick-add__button {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+@media screen and (max-width: 749px) {
+  .product-card-title-row .quick-add {
+    display: flex !important;
+  }
+}
