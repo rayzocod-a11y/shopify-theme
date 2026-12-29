@@ -1970,3 +1970,6 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 .header-utility-menu__trigger span {
   background-color: currentColor !important;
 }
+.menu-list__disclosure {
+  display: none !important;
+}
