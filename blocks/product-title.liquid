@@ -15,7 +15,7 @@
     {% render 'text', fallback_text: product_title, block: block %}
   </a>
 
-  {% if closest.product.available and settings.quick_add %}
+  {% if closest.product.available and settings.quick_add or closest.product.available and settings.mobile_quick_add %}
     {% render 'quick-add',
       product: closest.product,
       section_id: section.id,
