@@ -1955,3 +1955,12 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 .header-utility-menu__panel > a:last-child {
   border-bottom: 0;
 }
+/* VISIBILITÉ DU MENU UTILITAIRE */
+
+.header-utility-menu__trigger {
+  color: #fff !important;
+}
+
+.header-utility-menu__trigger span {
+  background-color: currentColor !important;
+}
