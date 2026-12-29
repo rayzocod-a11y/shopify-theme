@@ -2014,3 +2014,23 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   }
 
 }
+/* MENU PC : CROIX DANS LE VOLET, PAS DANS LE HEADER */
+@media screen and (min-width: 750px) {
+
+  /* Masquer les trois barres lorsque le volet est ouvert */
+  .header-utility-menu.is-open .header-utility-menu__trigger {
+    visibility: hidden !important;
+  }
+
+  /* Afficher la croix dans le volet */
+  .header-utility-menu__panel .header-utility-menu__close {
+    position: absolute !important;
+    top: 15px !important;
+    left: 25px !important;
+    right: auto !important;
+    display: block !important;
+    visibility: visible !important;
+    z-index: 10002 !important;
+  }
+
+}
