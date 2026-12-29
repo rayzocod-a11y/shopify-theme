@@ -1897,33 +1897,36 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 }
 /* MENU LATERAL COULISSANT */
 
+
+/* MENU LATERAL COMPACT COULISSANT */
 .header-utility-menu__panel {
   position: fixed !important;
-  top: 0 !important;
+  top: 85px !important;
   left: 0 !important;
-  bottom: 0 !important;
+  bottom: auto !important;
   z-index: 9999 !important;
 
-  width: min(360px, 85vw);
-  height: 100vh;
-  height: 100dvh;
+  width: min(320px, 85vw);
+  height: auto !important;
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
 
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   gap: 0;
 
-  padding: 90px 30px 35px;
+  padding: 65px 25px 20px;
 
   background: #050505;
   color: #fff;
-  border: none;
+  border: 1px solid rgba(255,255,255,0.12);
 
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 
-  transform: translateX(-100%);
+  transform: translateX(-105%);
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1933,28 +1936,33 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 
 .header-utility-menu__close {
   position: absolute;
-  top: 25px;
-  right: 25px;
-
+  top: 15px;
+  right: 20px;
   border: 0;
   background: transparent;
   color: white;
-
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 200;
   cursor: pointer;
 }
 
 .header-utility-menu__panel > a,
 .header-utility-menu__language {
-  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 58px;
   color: white;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.12em;
   border-bottom: 1px solid rgba(255,255,255,0.2);
 }
 
 .header-utility-menu__panel > a:last-child {
   border-bottom: 0;
 }
+
 /* VISIBILITÉ DU MENU UTILITAIRE */
 
 /* Couleur automatique des deux barres selon le header Horizon */
