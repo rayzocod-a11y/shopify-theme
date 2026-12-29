@@ -1957,8 +1957,14 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 }
 /* VISIBILITÉ DU MENU UTILITAIRE */
 
+/* Couleur automatique des deux barres selon le header Horizon */
+
 .header-utility-menu__trigger {
-  color: #fff !important;
+  color: var(--color-foreground) !important;
+}
+
+.header-utility-menu__trigger span {
+  background-color: currentColor !important;
 }
 
 .header-utility-menu__trigger span {
