@@ -70,6 +70,7 @@
 </style>
 
 
+<script>
 (() => {
   const overlay = document.getElementById('landing-entry');
   if (!overlay) return;
@@ -107,6 +108,75 @@
     }, 220);
   };
 
+  if (!target || !logo || !background) {
+    background.animate(
+      [{ opacity: 1 }, { opacity: 0 }],
+      {
+        duration: 1000,
+        delay: 1800,
+        easing: 'linear',
+        fill: 'forwards'
+      }
+    ).finished.then(removeSplash);
+
+    return;
+  }
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const start = logo.getBoundingClientRect();
+      const end = target.getBoundingClientRect();
+
+      if (!start.width || !end.width) {
+        removeSplash();
+        return;
+      }
+
+      const scale = end.width / start.width;
+      const x = end.left - start.left;
+      const y = end.top - start.top;
+
+      const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+
+      const holdDuration = 1800;
+      const duration = reducedMotion ? 500 : 1000;
+
+      const logoAnimation = logo.animate(
+        [
+          { transform: 'translate(0px, 0px) scale(1)' },
+          {
+            transform: `translate(${x}px, ${y}px) scale(${scale})`
+          }
+        ],
+        {
+          duration,
+          delay: holdDuration,
+          easing: 'cubic-bezier(0.22, 0.8, 0.25, 1)',
+          fill: 'forwards'
+        }
+      );
+
+      const backgroundAnimation = background.animate(
+        [{ opacity: 1 }, { opacity: 0 }],
+        {
+          duration,
+          delay: holdDuration,
+          easing: 'linear',
+          fill: 'forwards'
+        }
+      );
+
+      Promise.all([
+        logoAnimation.finished,
+        backgroundAnimation.finished
+      ]).then(removeSplash);
+    });
+  });
+
+})();
+</script>
   if (!target || !logo || !background) {
     if (background) {
       background.animate(
