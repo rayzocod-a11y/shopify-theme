@@ -2209,3 +2209,27 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
     display: none !important;
   }
 }
+/* QUICK ADD — repositionnement à côté du titre */
+@media screen and (max-width: 749px) {
+  .product-card-title-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+
+  .product-card-title-row .quick-add {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+
+  .product-card-title-row .quick-add__button {
+    position: static !important;
+    transform: none !important;
+    margin: 0 !important;
+  }
+}
