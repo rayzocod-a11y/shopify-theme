@@ -87,6 +87,9 @@
     >
       SHOP
     </a>
+<div class="hero-editorial__scroll">
+  SCROLL TO EXPLORE <span aria-hidden="true">↓</span>
+</div>
 
     {% if section.settings.show_bottom_details %}
       <div class="hero-editorial__bottom-details">
@@ -133,6 +136,31 @@
   }
 }
 <style>
+#HeroEditorial-{{ section.id }} .hero-editorial__scroll {
+  position: absolute;
+  left: 5vw;
+  bottom: 42px;
+  z-index: 3;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+#HeroEditorial-{{ section.id }} .hero-editorial__scroll span {
+  margin-left: 6px;
+}
+
+@media screen and (max-width: 749px) {
+  #HeroEditorial-{{ section.id }} .hero-editorial__scroll {
+    left: 20px;
+    bottom: 28px;
+    font-size: 9px;
+  }
+}
   #HeroEditorial-{{ section.id }} {
   position: relative;
   width: 100%;
