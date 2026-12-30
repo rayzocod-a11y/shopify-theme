@@ -2123,98 +2123,58 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
     height: 14px;
   }
 }
-/* QUICK ADD — icône minimaliste sur mobile */
-@media screen and (max-width: 749px) {
-
-  .product-card-title-row .quick-add__button {
-    width: 22px !important;
-    height: 22px !important;
-    min-width: 22px !important;
-    min-height: 22px !important;
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    padding: 0 !important;
-  }
-
-  .product-card-title-row .quick-add__button svg {
-    display: none !important;
-  }
-
-  .product-card-title-row .quick-add__button::after {
-    content: "+";
-    display: block;
-    color: #ffffff;
-    font-size: 25px;
-    font-weight: 300;
-    line-height: 1;
-  }
+/* QUICK ADD — alignement */
+.product-card-title-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100%;
+  gap: 8px;
 }
-/* QUICK ADD — remplacement du logo sur mobile */
-@media screen and (max-width: 749px) {
 
-  .product-card-title-row .quick-add__button {
-    width: 22px !important;
-    height: 22px !important;
-    min-width: 22px !important;
-    min-height: 22px !important;
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-
-  .product-card-title-row .quick-add__button svg,
-  .product-card-title-row .quick-add__button img {
-    display: none !important;
-  }
-
-  .product-card-title-row .quick-add__button::before {
-    content: "+" !important;
-    display: block !important;
-    font-family: Arial, sans-serif !important;
-    font-size: 25px !important;
-    font-weight: 300 !important;
-    line-height: 22px !important;
-    color: #ffffff !important;
-  }
+.product-card-title-row__title {
+  flex: 1 1 auto;
+  min-width: 0;
 }
-/* QUICK ADD — icône + minimaliste sur mobile */
-@media screen and (max-width: 749px) {
 
-  .product-card-title-row .quick-add__button,
+.product-card-title-row .quick-add {
+  position: static !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+}
+
+/* MOBILE — simple + */
+@media screen and (max-width: 749px) {
   .product-card-title-row .quick-add button {
     position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     width: 22px !important;
     height: 22px !important;
     min-width: 22px !important;
     min-height: 22px !important;
     padding: 0 !important;
-    border: none !important;
-    border-radius: 0 !important;
+    border: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
     font-size: 0 !important;
   }
 
-  .product-card-title-row .quick-add__button > *,
   .product-card-title-row .quick-add button > * {
-    visibility: hidden !important;
+    display: none !important;
   }
 
-  .product-card-title-row .quick-add__button::after,
   .product-card-title-row .quick-add button::after {
     content: "+" !important;
-    position: absolute !important;
-    inset: 0 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    color: #ffffff !important;
+    display: block !important;
+    color: #fff !important;
     font-family: Arial, sans-serif !important;
-    font-size: 25px !important;
+    font-size: 24px !important;
     font-weight: 300 !important;
     line-height: 1 !important;
-    visibility: visible !important;
   }
 }
