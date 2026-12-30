@@ -78,17 +78,12 @@
         </div>
       {% endif %}
 
-      {% if section.settings.button_label != blank or section.settings.second_button_label != blank %}
-        <div class="hero-editorial__buttons">
-          {% if section.settings.button_label != blank %}
-            <a
-              class="hero-editorial__button hero-editorial__button--primary"
-              href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
-            >
-              {{ section.settings.button_label | escape }}
-              <span aria-hidden="true">↗</span>
-            </a>
-          {% endif %}
+      <a
+  class="hero-editorial__shop"
+  href="{{ routes.all_products_collection_url }}"
+>
+  SHOP
+</a>
 
           {% if section.settings.second_button_label != blank %}
             <a
@@ -112,7 +107,40 @@
 
   </div>
 </section>
+/* BOUTON SHOP — CENTRÉ EN BAS DU HERO */
+#HeroEditorial-{{ section.id }} .hero-editorial__shop {
+  position: absolute;
+  left: 50%;
+  bottom: 42px;
+  transform: translateX(-50%);
+  z-index: 3;
 
+  display: inline-block;
+  color: #fff;
+  background: transparent;
+  border: none;
+  padding: 8px 12px;
+
+  font-family: var(--font-body-family);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  transition: opacity 0.25s ease;
+}
+
+#HeroEditorial-{{ section.id }} .hero-editorial__shop:hover {
+  opacity: 0.65;
+}
+
+@media screen and (max-width: 749px) {
+  #HeroEditorial-{{ section.id }} .hero-editorial__shop {
+    bottom: 28px;
+    font-size: 10px;
+  }
+}
 <style>
   #HeroEditorial-{{ section.id }} {
   position: relative;
