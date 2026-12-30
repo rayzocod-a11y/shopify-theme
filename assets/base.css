@@ -2252,11 +2252,13 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
     opacity: 1 !important;
   }
 }
-/* PAGE COLLECTION — FOND NOIR */
-body.template-collection #MainContent {
-  background-color: #000000 !important;
+/* COLLECTION EN VEDETTE — FOND NOIR */
+.shopify-section[id*="featured_collection"] {
+  background: #000000 !important;
 }
 
-body.template-collection #MainContent .shopify-section {
-  background-color: transparent !important;
+.shopify-section[id*="featured_collection"] .section,
+.shopify-section[id*="featured_collection"] .section-background,
+.shopify-section[id*="featured_collection"] .collection {
+  background: #000000 !important;
 }
