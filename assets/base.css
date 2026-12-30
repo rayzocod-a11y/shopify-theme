@@ -2179,3 +2179,42 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
     color: #ffffff !important;
   }
 }
+/* QUICK ADD — icône + minimaliste sur mobile */
+@media screen and (max-width: 749px) {
+
+  .product-card-title-row .quick-add__button,
+  .product-card-title-row .quick-add button {
+    position: relative !important;
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    min-height: 22px !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 0 !important;
+  }
+
+  .product-card-title-row .quick-add__button > *,
+  .product-card-title-row .quick-add button > * {
+    visibility: hidden !important;
+  }
+
+  .product-card-title-row .quick-add__button::after,
+  .product-card-title-row .quick-add button::after {
+    content: "+" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #ffffff !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 25px !important;
+    font-weight: 300 !important;
+    line-height: 1 !important;
+    visibility: visible !important;
+  }
+}
