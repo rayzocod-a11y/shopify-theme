@@ -2169,13 +2169,14 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   }
 
 .product-card-title-row .quick-add button::after {
-  content: "+" !important;
+  content: "" !important;
   display: block !important;
-  color: #fff !important;
-  font-family: "Helvetica Neue", sans-serif !important;
-  font-size: 22px !important;
-  font-weight: 200 !important;
-  line-height: 1 !important;
+  width: 11px !important;
+  height: 11px !important;
+  background:
+    linear-gradient(#fff, #fff) center / 1px 100% no-repeat,
+    linear-gradient(#fff, #fff) center / 100% 1px no-repeat !important;
+  flex-shrink: 0 !important;
 }
 /* QUICK ADD — icône minimaliste mobile */
 @media screen and (max-width: 749px) {
