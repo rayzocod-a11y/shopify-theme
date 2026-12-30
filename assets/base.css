@@ -2039,57 +2039,64 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 
 }
 
-/* QUICK ADD — présentation générale */
+/* QUICK ADD — position et apparence */
 .product-card-title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
   width: 100%;
-  gap: 12px;
+  gap: 10px;
 }
 
 .product-card-title-row .quick-add {
+  position: static !important;
   display: flex !important;
-  align-items: center;
-  justify-content: center;
-  position: relative !important;
-  flex: 0 0 auto;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 30px !important;
+  width: 30px !important;
+  height: 30px !important;
+  margin: 0 !important;
+  padding: 0 !important;
   opacity: 1 !important;
   visibility: visible !important;
 }
 
 .product-card-title-row .quick-add__button {
+  position: static !important;
   display: flex !important;
-  align-items: center;
-  justify-content: center;
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
   padding: 0 !important;
-  border: 1px solid currentColor !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid #ffffff !important;
   border-radius: 50% !important;
   background: transparent !important;
   color: #ffffff !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  cursor: pointer;
+  font-size: 0 !important;
 }
 
 .product-card-title-row .quick-add__button svg {
-  width: 16px;
-  height: 16px;
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  flex: 0 0 14px !important;
 }
 
-/* QUICK ADD — adaptation mobile */
 @media screen and (max-width: 749px) {
-  .product-card-title-row {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    width: 100%;
-    gap: 8px;
+  .product-card-title-row .quick-add,
+  .product-card-title-row .quick-add__button {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
   }
-
+}
   .product-card-title-row .quick-add {
     display: flex !important;
     opacity: 1 !important;
