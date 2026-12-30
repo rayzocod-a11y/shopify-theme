@@ -2123,3 +2123,30 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
     height: 14px;
   }
 }
+/* QUICK ADD — icône minimaliste sur mobile */
+@media screen and (max-width: 749px) {
+
+  .product-card-title-row .quick-add__button {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    min-height: 22px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+
+  .product-card-title-row .quick-add__button svg {
+    display: none !important;
+  }
+
+  .product-card-title-row .quick-add__button::after {
+    content: "+";
+    display: block;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 300;
+    line-height: 1;
+  }
+}
