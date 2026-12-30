@@ -2200,8 +2200,8 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    font-size: 25px !important;
-    font-weight: 300 !important;
+    font-size: 23px !important;
+    font-weight: 200 !important;
     color: #fff !important;
   }
 
