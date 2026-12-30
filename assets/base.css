@@ -1971,7 +1971,14 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 /* VISIBILITÉ DU MENU UTILITAIRE */
 
 /* Couleur automatique des deux barres selon le header Horizon */
+/* Couleur du menu utilitaire selon l'état du header */
+.header-utility-menu__trigger span {
+  background-color: var(--header-foreground, currentColor) !important;
+}
 
+.header-utility-menu__trigger {
+  color: var(--header-foreground, currentColor) !important;
+}
 /* Masquer les trois barres quand le volet est ouvert */
 .header-utility-menu.is-open .header-utility-menu__trigger {
   visibility: hidden !important;
