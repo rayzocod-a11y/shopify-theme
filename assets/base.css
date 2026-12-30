@@ -2168,15 +2168,14 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
     display: none !important;
   }
 
-  .product-card-title-row .quick-add button::after {
-    content: "+" !important;
-    display: block !important;
-    color: #fff !important;
-    font-family: Arial, sans-serif !important;
-    font-size: 20px !important;
-    font-weight: 200 !important;
-    line-height: 1 !important;
-  }
+.product-card-title-row .quick-add button::after {
+  content: "+" !important;
+  display: block !important;
+  color: #fff !important;
+  font-family: "Helvetica Neue", sans-serif !important;
+  font-size: 22px !important;
+  font-weight: 200 !important;
+  line-height: 1 !important;
 }
 /* QUICK ADD — icône minimaliste mobile */
 @media screen and (max-width: 749px) {
