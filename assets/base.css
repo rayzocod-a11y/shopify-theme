@@ -2252,3 +2252,11 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
     opacity: 1 !important;
   }
 }
+/* PAGE COLLECTION — FOND NOIR */
+body.template-collection #MainContent {
+  background-color: #000000 !important;
+}
+
+body.template-collection #MainContent .shopify-section {
+  background-color: transparent !important;
+}
