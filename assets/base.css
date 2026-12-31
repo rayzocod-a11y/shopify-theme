@@ -2144,10 +2144,33 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 ========================================= */
 
 .header-utility-menu__panel {
-  padding: 25px 24px 22px !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: auto !important;
+  bottom: auto !important;
+
+  z-index: 9999 !important;
+
   width: min(320px, 85vw) !important;
+  height: auto !important;
+  max-height: 100dvh !important;
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+
+  padding: 25px 24px 22px !important;
+
   background: #080808 !important;
+  color: #f5f5f5;
+
   box-sizing: border-box;
+
+  transform: translateX(-105%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* EN-TÊTE BYUNDD */
@@ -2223,4 +2246,15 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   color: #777 !important;
   font-size: 9px !important;
   letter-spacing: 0.12em !important;
+}
+/* BYUNDD — HAMBURGER : COULEUR DU HEADER */
+
+#header-component .header-menu__inner
+.header-utility-menu .header-utility-menu__trigger {
+  color: var(--color-foreground) !important;
+}
+
+#header-component .header-menu__inner
+.header-utility-menu .header-utility-menu__trigger span {
+  background-color: currentColor !important;
 }
