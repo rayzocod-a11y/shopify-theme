@@ -2367,3 +2367,16 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   padding-top: 13px !important;
   border-top: 1px solid rgba(255,255,255,0.18) !important;
 }
+/* BYUNDD — ÉTAT OUVERT DU MENU */
+
+.header-utility-menu.is-open .header-utility-menu__panel {
+  transform: translateX(0) !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.header-utility-menu:not(.is-open) .header-utility-menu__panel {
+  transform: translateX(-105%) !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
