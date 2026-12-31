@@ -1896,10 +1896,16 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
     margin-top: calc(var(--header-height) * var(--transparent-header-offset-boolean) * -1);
   }
 }
-/* MENU LATERAL COULISSANT */
 
+.menu-list__link--active {
+  background-image: none !important;
+  list-style: none !important;
+}
 
-/* MENU LATERAL COMPACT COULISSANT */
+/* =========================================
+   BYUNDD — SIDEBAR MENU
+========================================= */
+
 .header-utility-menu__panel {
   position: fixed !important;
   top: 0 !important;
@@ -1909,7 +1915,7 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 
   width: min(320px, 85vw);
   height: auto !important;
-  max-height: calc(100dvh - 110px);
+  max-height: 100dvh;
   overflow-y: auto;
 
   display: flex;
@@ -1917,11 +1923,13 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   justify-content: flex-start;
   gap: 0;
 
-  padding: 65px 25px 20px;
+  padding: 25px 24px 20px;
 
-  background: #050505;
-  color: #fff;
-  border: 1px solid rgba(255,255,255,0.12);
+  background: #080808;
+  color: #f5f5f5;
+
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 12px 0 35px rgba(0,0,0,0.18);
 
   opacity: 1;
   visibility: visible;
@@ -1935,74 +1943,166 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   transform: translateX(0);
 }
 
+/* EN-TÊTE */
+
+.header-utility-menu__panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 30px;
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid rgba(255,255,255,0.22);
+}
+
+.header-utility-menu__brand {
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
 .header-utility-menu__close {
-  position: absolute;
-  top: 15px;
-  left: 25px;
-  right: auto;
-  z-index: 10001;
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+  padding: 0;
 
   border: 0;
   background: transparent;
-  color: white;
-  font-size: 30px;
+  color: #ffffff;
+
+  font-size: 27px;
   font-weight: 200;
   line-height: 1;
+
   cursor: pointer;
+}
+
+/* NAVIGATION NUMÉROTÉE */
+
+.header-utility-menu__panel {
+  counter-reset: utility-menu;
 }
 
 .header-utility-menu__panel > a,
 .header-utility-menu__language {
+  counter-increment: utility-menu;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 58px;
-  color: white;
+  gap: 12px;
+
+  min-height: 65px;
+
+  color: #f5f5f5;
   text-decoration: none;
+
   font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+}
+
+.header-utility-menu__panel > a::before,
+.header-utility-menu__language::before {
+  content: counter(utility-menu, decimal-leading-zero);
+
+  color: #777777;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+
+  margin-right: 2px;
+}
+
+.header-utility-menu__panel > a:hover {
+  color: #aaaaaa;
+}
+
+/* LANGUE */
+
+.header-utility-menu__language > span {
+  flex: 1;
+}
+
+.header-utility-menu__language form {
+  margin: 0;
+}
+
+.header-utility-menu__language select {
+  max-width: 115px;
+  padding: 5px 0;
+
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+
+  cursor: pointer;
+}
+
+.header-utility-menu__language select option {
+  background: #080808;
+  color: #ffffff;
+}
+
+/* SIGNATURE BAS DE MENU */
+
+.header-utility-menu__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 35px;
+  padding-top: 16px;
+
+  border-top: 1px solid rgba(255,255,255,0.14);
+
+  color: #777777;
+  font-size: 9px;
   letter-spacing: 0.12em;
-  border-bottom: 1px solid rgba(255,255,255,0.2);
 }
 
-.header-utility-menu__panel > a:last-child {
-  border-bottom: 0;
-}
+/* HAMBURGER */
 
-/* COULEUR DU MENU UTILITAIRE SELON L'ETAT DU HEADER HORIZON */
-
-/* Header transparent : couleur du texte transparent de Horizon */
 #header-component[transparent] .header-utility-menu__trigger {
   color: var(--color-foreground) !important;
 }
 
-/* Header après scroll : couleur normale du thème */
 #header-component:not([transparent]) .header-utility-menu__trigger {
   color: var(--color-foreground) !important;
 }
 
-/* Les deux barres suivent automatiquement la couleur du bouton */
 #header-component .header-utility-menu__trigger span {
   background-color: currentColor !important;
 }
-/* Masquer les trois barres quand le volet est ouvert */
+
 .header-utility-menu.is-open .header-utility-menu__trigger {
   visibility: hidden !important;
 }
 
-/* Croix indépendante dans le volet */
-.header-utility-menu__panel .header-utility-menu__close {
-  position: absolute !important;
-  top: 15px !important;
-  left: 25px !important;
-  right: auto !important;
-  visibility: visible !important;
-  display: block !important;
-  z-index: 10002 !important;
-}
+/* RESPONSIVE */
 
-.menu-list__link--active {
-  background-image: none !important;
-  list-style: none !important;
+@media screen and (max-width: 749px) {
+  .header-utility-menu__panel {
+    width: min(300px, 85vw);
+  }
 }
 
 .menu-list__link--active::before,
@@ -2011,45 +2111,6 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 .menu-list__link-title::after {
   content: none !important;
   display: none !important;
-}
-/* CORRECTION CROIX DU MENU SUR PC */
-@media screen and (min-width: 750px) {
-
-  .header-utility-menu__panel {
-    padding-top: 20px !important;
-  }
-
-  .header-utility-menu__close {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    right: auto !important;
-
-    align-self: flex-start;
-    margin-bottom: 15px;
-    z-index: 10001;
-  }
-
-}
-/* MENU PC : CROIX DANS LE VOLET, PAS DANS LE HEADER */
-@media screen and (min-width: 750px) {
-
-  /* Masquer les trois barres lorsque le volet est ouvert */
-  .header-utility-menu.is-open .header-utility-menu__trigger {
-    visibility: hidden !important;
-  }
-
-  /* Afficher la croix dans le volet */
-  .header-utility-menu__panel .header-utility-menu__close {
-    position: absolute !important;
-    top: 15px !important;
-    left: 25px !important;
-    right: auto !important;
-    display: block !important;
-    visibility: visible !important;
-    z-index: 10002 !important;
-  }
-
 }
 
 /* QUICK ADD — position et apparence */
