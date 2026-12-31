@@ -89,11 +89,9 @@
   endcapture
 
   capture drawer_menu
-  render 'byundd-utility-menu',
-    block: block,
-    menu_variant: 'mobile'
+  content_for 'block', type: '_header-menu', id: 'header-menu', variant: 'mobile'
 endcapture
-{{ drawer_menu }}
+
 
   capture navigation_bar
     content_for 'block', type: '_header-menu', id: 'header-menu', variant: 'navigation_bar', transparent: transparent
