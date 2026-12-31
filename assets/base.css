@@ -1993,7 +1993,7 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
     width: 14px;
     height: 14px;
   }
-}
+
 /* QUICK ADD — alignement */
 .product-card-title-row {
   display: flex !important;

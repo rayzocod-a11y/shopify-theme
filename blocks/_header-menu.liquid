@@ -14,11 +14,9 @@
 {% case variant %}
 {% when 'mobile' %}
   <div
-    class="header__drawer"
-    ref="headerDrawerContainer"
-    data-hydration-key="header-drawer-mobile"
-    {{ block.shopify_attributes }}
-  >
+  class="byundd-mobile-menu"
+  {{ block.shopify_attributes }}
+>
     {% render 'byundd-utility-menu',
       block: block,
       menu_variant: 'mobile'
