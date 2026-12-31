@@ -2258,3 +2258,36 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 .header-utility-menu .header-utility-menu__trigger span {
   background-color: currentColor !important;
 }
+
+/* BYUNDD — TYPOGRAPHIE CONDENSÉE */
+
+.header-utility-menu__brand {
+  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", sans-serif !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase;
+}
+
+.header-utility-menu__panel > a,
+.header-utility-menu__language,
+.header-utility-menu__language select {
+  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.11em !important;
+  text-transform: uppercase;
+}
+
+.header-utility-menu__panel > a::before,
+.header-utility-menu__language::before {
+  font-family: "Arial Narrow", "Roboto Condensed", sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.03em !important;
+}
+
+.header-utility-menu__footer {
+  font-family: "Arial Narrow", "Roboto Condensed", sans-serif !important;
+  font-size: 9px !important;
+  letter-spacing: 0.13em !important;
+}
