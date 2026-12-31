@@ -1968,16 +1968,21 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   border-bottom: 0;
 }
 
-/* VISIBILITÉ DU MENU UTILITAIRE */
+/* COULEUR DU MENU UTILITAIRE SELON L'ETAT DU HEADER HORIZON */
 
-/* Couleur automatique des deux barres selon le header Horizon */
-/* Couleur du menu utilitaire selon l'état du header */
-.header-utility-menu__trigger span {
-  background-color: var(--header-foreground, currentColor) !important;
+/* Header transparent : couleur du texte transparent de Horizon */
+#header-component[transparent] .header-utility-menu__trigger {
+  color: var(--color-transparent-text, var(--color-foreground)) !important;
 }
 
-.header-utility-menu__trigger {
-  color: var(--header-foreground, currentColor) !important;
+/* Header après scroll : couleur normale du thème */
+#header-component:not([transparent]) .header-utility-menu__trigger {
+  color: var(--color-foreground) !important;
+}
+
+/* Les deux barres suivent automatiquement la couleur du bouton */
+#header-component .header-utility-menu__trigger span {
+  background-color: currentColor !important;
 }
 /* Masquer les trois barres quand le volet est ouvert */
 .header-utility-menu.is-open .header-utility-menu__trigger {
