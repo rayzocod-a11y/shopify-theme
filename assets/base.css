@@ -2380,8 +2380,12 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   visibility: hidden !important;
   pointer-events: none !important;
 }
-/* BYUNDD — SUPPRESSION DU MENU NATIF HORIZON */
+/* BYUNDD — MASQUER UNIQUEMENT LES LIENS NATIFS HORIZON */
 
 #header-component .header-menu nav.menu-list {
+  display: block !important;
+}
+
+#header-component .header-menu nav.menu-list .overflow-menu {
   display: none !important;
 }
