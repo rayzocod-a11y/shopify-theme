@@ -2291,3 +2291,79 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   font-size: 9px !important;
   letter-spacing: 0.13em !important;
 }
+
+/* =========================================
+   BYUNDD — MENU EDITORIAL
+========================================= */
+
+.header-utility-menu__panel-header {
+  min-height: 48px !important;
+  margin-bottom: 15px !important;
+  padding-bottom: 14px !important;
+}
+
+.header-utility-menu__brand {
+  font-family: "Arial Narrow", sans-serif !important;
+  font-size: 23px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+}
+
+.header-utility-menu__section-label {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0 12px;
+  color: #777;
+  font-size: 8px;
+  letter-spacing: 0.14em;
+}
+
+.header-utility-menu__panel > .header-utility-menu__item,
+.header-utility-menu__panel > .header-utility-menu__language {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  min-height: 52px !important;
+  width: 100%;
+  border-bottom: 1px solid rgba(255,255,255,0.2) !important;
+  text-decoration: none !important;
+}
+
+.header-utility-menu__number {
+  flex: 0 0 18px;
+  color: #777 !important;
+  font-size: 9px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em !important;
+}
+
+.header-utility-menu__label {
+  flex: 1;
+  color: #fff !important;
+  font-family: "Arial Narrow", "Helvetica Neue", sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-align: left;
+}
+
+.header-utility-menu__arrow {
+  color: #888;
+  font-size: 13px;
+}
+
+.header-utility-menu__language select {
+  max-width: 105px;
+  color: #fff !important;
+  background: transparent !important;
+  border: none !important;
+  font-size: 9px !important;
+  text-align: right;
+}
+
+.header-utility-menu__footer {
+  margin-top: 25px !important;
+  padding-top: 13px !important;
+  border-top: 1px solid rgba(255,255,255,0.18) !important;
+}

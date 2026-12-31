@@ -208,26 +208,13 @@
       <div style="position:fixed;top:10px;left:10px;z-index:999999;background:red;color:white;padding:10px;">
 </div>
 
-        <!-- MENU UTILITAIRE : bouton trois barres -->
-        <div class="header-utility-menu">
-          <button
-            type="button"
-            class="header-utility-menu__trigger"
-            aria-label="Ouvrir le menu"
-            aria-expanded="false"
-            aria-controls="HeaderUtilityPanel-{{ block.id }}"
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-
-          <div
+<div
   class="header-utility-menu__panel"
   id="HeaderUtilityPanel-{{ block.id }}"
 >
+  <!-- EN-TÊTE -->
   <div class="header-utility-menu__panel-header">
-    <span class="header-utility-menu__brand">BYUNDD</span>
+    <span class="header-utility-menu__brand">BYUNDD®</span>
 
     <button
       type="button"
@@ -238,10 +225,22 @@
     </button>
   </div>
 
-  <a href="/pages/contact">CONTACT</a>
+  <!-- NAVIGATION -->
+  <div class="header-utility-menu__section-label">
+    <span>MENU</span>
+    <span>01 — 04</span>
+  </div>
 
+  <a href="/pages/contact" class="header-utility-menu__item">
+    <span class="header-utility-menu__number">01</span>
+    <span class="header-utility-menu__label">CONTACT</span>
+    <span class="header-utility-menu__arrow">↗</span>
+  </a>
+
+  <!-- LANGUE -->
   <div class="header-utility-menu__language">
-    <span>LANGUAGE</span>
+    <span class="header-utility-menu__number">02</span>
+    <span class="header-utility-menu__label">LANGUAGE</span>
 
     {% form 'localization', id: 'HeaderLanguageForm-' | append: block.id %}
       <select
@@ -268,15 +267,24 @@
     {% endform %}
   </div>
 
-  <a href="/pages/customer-care-1">CUSTOMER CARE & ORDERS</a>
-  <a href="/pages/about-us">ABOUT US</a>
+  <a href="/pages/customer-care-1" class="header-utility-menu__item">
+    <span class="header-utility-menu__number">03</span>
+    <span class="header-utility-menu__label">CUSTOMER CARE & ORDERS</span>
+    <span class="header-utility-menu__arrow">↗</span>
+  </a>
 
+  <a href="/pages/about-us" class="header-utility-menu__item">
+    <span class="header-utility-menu__number">04</span>
+    <span class="header-utility-menu__label">ABOUT US</span>
+    <span class="header-utility-menu__arrow">↗</span>
+  </a>
+
+  <!-- PIED DE MENU -->
   <div class="header-utility-menu__footer">
     <span>BYUNDD®</span>
     <span>EST. 2027</span>
   </div>
 </div>
-        </div>
 
         <!-- MENU PRINCIPAL NATIF HORIZON -->
         <nav
