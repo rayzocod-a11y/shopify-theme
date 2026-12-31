@@ -2389,3 +2389,8 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 #header-component .header-menu nav.menu-list .overflow-menu {
   display: none !important;
 }
+/* BYUNDD — SUPPRESSION DU CHEVRON NATIF */
+
+#header-component .header-menu .menu-list__list-item[slot="more"] {
+  display: none !important;
+}
