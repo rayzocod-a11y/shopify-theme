@@ -1972,7 +1972,7 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 
 /* Header transparent : couleur du texte transparent de Horizon */
 #header-component[transparent] .header-utility-menu__trigger {
-  color: var(--color-transparent-text, var(--color-foreground)) !important;
+  color: var(--color-foreground) !important;
 }
 
 /* Header après scroll : couleur normale du thème */
