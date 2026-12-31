@@ -2380,3 +2380,8 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   visibility: hidden !important;
   pointer-events: none !important;
 }
+/* BYUNDD — SUPPRESSION DU MENU NATIF HORIZON */
+
+#header-component .header-menu nav.menu-list {
+  display: none !important;
+}
