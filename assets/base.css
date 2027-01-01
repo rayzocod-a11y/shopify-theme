@@ -2394,3 +2394,174 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 #header-component .header-menu .menu-list__list-item[slot="more"] {
   display: none !important;
 }
+
+/* =========================================
+   BYUNDD — MENU MOBILE
+   Nouvelle interface inspirée de la démo
+========================================= */
+
+.header-utility-menu__panel {
+  position: fixed !important;
+  inset: 0 auto 0 0 !important;
+  z-index: 99999 !important;
+
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  padding: 28px 25px 24px !important;
+  box-sizing: border-box !important;
+
+  background: #080808 !important;
+  color: #fff !important;
+
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+
+  transform: translateX(-100%) !important;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.45s;
+}
+
+/* OUVERTURE */
+.header-utility-menu.is-open .header-utility-menu__panel {
+  transform: translateX(0) !important;
+  visibility: visible;
+  pointer-events: auto;
+
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+
+/* EN-TÊTE */
+.header-utility-menu__panel-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+
+  width: 100%;
+  padding-bottom: 24px !important;
+  margin-bottom: 35px !important;
+
+  border-bottom: 1px solid rgba(255,255,255,.2) !important;
+}
+
+.header-utility-menu__brand {
+  color: #fff !important;
+  font-size: 24px !important;
+  font-weight: 800 !important;
+  letter-spacing: .07em !important;
+}
+
+/* FERMETURE */
+.header-utility-menu__panel .header-utility-menu__close {
+  position: static !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff !important;
+  background: transparent !important;
+  border: 0 !important;
+
+  font-size: 32px !important;
+  cursor: pointer;
+}
+
+/* TITRE MENU */
+.header-utility-menu__section-label {
+  display: flex !important;
+  justify-content: space-between !important;
+
+  padding-bottom: 15px !important;
+  color: #777 !important;
+
+  font-size: 9px !important;
+  letter-spacing: .16em !important;
+}
+
+/* NAVIGATION */
+.header-utility-menu__navigation {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100%;
+}
+
+.header-utility-menu__navigation > a,
+.header-utility-menu__navigation > .header-utility-menu__language {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+
+  width: 100%;
+  min-height: 76px !important;
+  gap: 16px !important;
+
+  border-bottom: 1px solid rgba(255,255,255,.18) !important;
+  text-decoration: none !important;
+}
+
+/* NUMÉROS */
+.header-utility-menu__number {
+  flex: 0 0 22px;
+  color: #777 !important;
+  font-size: 10px !important;
+  letter-spacing: .05em;
+}
+
+/* LIBELLÉS */
+.header-utility-menu__label {
+  flex: 1;
+  color: #fff !important;
+
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: .12em !important;
+  text-align: left !important;
+}
+
+/* FLÈCHES */
+.header-utility-menu__arrow {
+  color: #888 !important;
+  font-size: 15px !important;
+}
+
+/* LANGUE */
+.header-utility-menu__language select {
+  max-width: 115px;
+  color: #fff !important;
+  background: transparent !important;
+  border: 0 !important;
+  font-size: 11px !important;
+}
+
+/* SIGNATURE */
+.header-utility-menu__footer {
+  display: flex !important;
+  justify-content: space-between !important;
+
+  width: 100%;
+  margin-top: auto !important;
+  padding-top: 20px !important;
+
+  border-top: 1px solid rgba(255,255,255,.18) !important;
+
+  color: #777 !important;
+  font-size: 9px !important;
+  letter-spacing: .14em !important;
+}
+
+/* HAMBURGER */
+.header-utility-menu__trigger {
+  cursor: pointer;
+  z-index: 100000;
+}
