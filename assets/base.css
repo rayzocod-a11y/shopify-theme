@@ -2572,10 +2572,12 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
     max-width: 100vw !important;
   }
 }
-/* BYUNDD — CROIX DE FERMETURE INDÉPENDANTE DU SCROLL */
+/* BYUNDD — HAMBURGER BLANC QUAND LE MENU EST OUVERT */
 
-#header-component .header-utility-menu__close,
-#header-component .header-utility-menu__close span {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+.header-utility-menu.is-open .header-utility-menu__trigger {
+  color: #fff !important;
+}
+
+.header-utility-menu.is-open .header-utility-menu__trigger span {
+  background-color: #fff !important;
 }
