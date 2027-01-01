@@ -2572,12 +2572,19 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
     max-width: 100vw !important;
   }
 }
-/* BYUNDD — HAMBURGER BLANC QUAND LE MENU EST OUVERT */
-
-.header-utility-menu.is-open .header-utility-menu__trigger {
-  color: #fff !important;
+/* Exemple générique : forcer la croix en blanc quand le tiroir est ouvert, même après scroll */
+.scrolled-header .menu-drawer[open] .drawer__close,
+.scrolled-header .menu-drawer[open] .modal__close-button,
+.header--scrolled .drawer--open .close-btn,
+body.menu-open .site-header .icon-close,
+body.overflow-hidden .header-wrapper .close-icon {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  fill: #ffffff !important;
 }
 
-.header-utility-menu.is-open .header-utility-menu__trigger span {
-  background-color: #fff !important;
+.scrolled-header .menu-drawer[open] svg,
+body.menu-open .site-header svg[class*="close"] {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
 }
