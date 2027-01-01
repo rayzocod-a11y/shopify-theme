@@ -2572,3 +2572,12 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
     max-width: 100vw !important;
   }
 }
+/* BYUNDD — CROIX TOUJOURS BLANCHE */
+
+.header-utility-menu__panel .header-utility-menu__close,
+.header-utility-menu__panel .header-utility-menu__close span {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  mix-blend-mode: normal !important;
+}
