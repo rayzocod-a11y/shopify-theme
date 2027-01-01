@@ -2405,8 +2405,8 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   inset: 0 auto 0 0 !important;
   z-index: 99999 !important;
 
-  width: 340px !important;
-  max-width: 88vw !important;
+  width: 370px !important;
+  max-width: 90vw !important;
   height: 100dvh !important;
   max-height: 100dvh !important;
 
