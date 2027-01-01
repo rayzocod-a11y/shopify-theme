@@ -2582,3 +2582,11 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   background-color: #ffffff !important;
   border-color: #ffffff !important;
 }
+/* Masquer l'aperçu produit en bas du tiroir menu mobile */
+.menu-drawer .mega-menu__featured,
+.menu-drawer .menu-drawer__featured-products,
+.menu-drawer .predictive-search,
+.menu-drawer [class*="featured-product"],
+.menu-drawer [class*="product-card"] {
+  display: none !important;
+}
