@@ -1,6 +1,6 @@
 
 <div class="header-utility-menu">
-<!-- TEST BYUNDD MOBILE -->
+
   <!-- BOUTON HAMBURGER -->
   <button
     type="button"
@@ -14,11 +14,16 @@
     <span></span>
   </button>
 
-  <!-- PANNEAU BYUNDD -->
+  <!-- MENU PRINCIPAL -->
   <div
     class="header-utility-menu__panel"
     id="HeaderUtilityPanel-{{ block.id }}-{{ menu_variant }}"
+    role="dialog"
+    aria-label="Navigation BYUNDD"
+    aria-modal="true"
   >
+
+    <!-- EN-TÊTE -->
     <div class="header-utility-menu__panel-header">
       <span class="header-utility-menu__brand">BYUNDD®</span>
 
@@ -27,62 +32,70 @@
         class="header-utility-menu__close"
         aria-label="Fermer le menu"
       >
-        ×
+        <span aria-hidden="true">×</span>
       </button>
     </div>
 
+    <!-- NAVIGATION -->
     <div class="header-utility-menu__section-label">
       <span>MENU</span>
       <span>01 — 04</span>
     </div>
 
-    <a href="/pages/contact" class="header-utility-menu__item">
-      <span class="header-utility-menu__number">01</span>
-      <span class="header-utility-menu__label">CONTACT</span>
-      <span class="header-utility-menu__arrow">↗</span>
-    </a>
+    <nav class="header-utility-menu__navigation" aria-label="Navigation principale">
 
-    <div class="header-utility-menu__language">
-      <span class="header-utility-menu__number">02</span>
-      <span class="header-utility-menu__label">LANGUAGE</span>
+      <a href="/pages/contact" class="header-utility-menu__item">
+        <span class="header-utility-menu__number">01</span>
+        <span class="header-utility-menu__label">CONTACT</span>
+        <span class="header-utility-menu__arrow">↗</span>
+      </a>
 
-      {% form 'localization', id: 'HeaderLanguageForm-' | append: block.id | append: menu_variant %}
-        <select
-          name="locale_code"
-          aria-label="Choose language"
-          onchange="this.form.submit()"
-        >
-          {% for language in localization.available_languages %}
-            <option
-              value="{{ language.iso_code }}"
-              {% if language.iso_code == localization.language.iso_code %}selected{% endif %}
-            >
-              {% if language.iso_code == 'fr' %}🇫🇷
-              {% elsif language.iso_code == 'en' %}🇬🇧
-              {% else %}🌐
-              {% endif %}
-              {{ language.endonym_name }}
-            </option>
-          {% endfor %}
-        </select>
-      {% endform %}
-    </div>
+      <!-- LANGUE -->
+      <div class="header-utility-menu__language">
+        <span class="header-utility-menu__number">02</span>
+        <span class="header-utility-menu__label">LANGUAGE</span>
 
-    <a href="/pages/customer-care-1" class="header-utility-menu__item">
-      <span class="header-utility-menu__number">03</span>
-      <span class="header-utility-menu__label">CUSTOMER CARE & ORDERS</span>
-      <span class="header-utility-menu__arrow">↗</span>
-    </a>
+        {% form 'localization', id: 'HeaderLanguageForm-' | append: block.id | append: menu_variant %}
+          <select
+            name="locale_code"
+            aria-label="Choose language"
+            onchange="this.form.submit()"
+          >
+            {% for language in localization.available_languages %}
+              <option
+                value="{{ language.iso_code }}"
+                {% if language.iso_code == localization.language.iso_code %}selected{% endif %}
+              >
+                {% if language.iso_code == 'fr' %}🇫🇷
+                {% elsif language.iso_code == 'en' %}🇬🇧
+                {% else %}🌐
+                {% endif %}
+                {{ language.endonym_name }}
+              </option>
+            {% endfor %}
+          </select>
+        {% endform %}
+      </div>
 
-    <a href="/pages/about-us" class="header-utility-menu__item">
-      <span class="header-utility-menu__number">04</span>
-      <span class="header-utility-menu__label">ABOUT US</span>
-      <span class="header-utility-menu__arrow">↗</span>
-    </a>
+      <a href="/pages/customer-care-1" class="header-utility-menu__item">
+        <span class="header-utility-menu__number">03</span>
+        <span class="header-utility-menu__label">CUSTOMER CARE & ORDERS</span>
+        <span class="header-utility-menu__arrow">↗</span>
+      </a>
 
+      <a href="/pages/about-us" class="header-utility-menu__item">
+        <span class="header-utility-menu__number">04</span>
+        <span class="header-utility-menu__label">ABOUT US</span>
+        <span class="header-utility-menu__arrow">↗</span>
+      </a>
+
+    </nav>
+
+    <!-- SIGNATURE -->
     <div class="header-utility-menu__footer">
       <span>BYUNDD®</span>
       <span>EST. 2027</span>
     </div>
+
   </div>
 </div>
