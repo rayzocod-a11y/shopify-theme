@@ -2572,12 +2572,10 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
     max-width: 100vw !important;
   }
 }
-/* BYUNDD — CROIX TOUJOURS BLANCHE */
+/* BYUNDD — CROIX DE FERMETURE INDÉPENDANTE DU SCROLL */
 
-.header-utility-menu__panel .header-utility-menu__close,
-.header-utility-menu__panel .header-utility-menu__close span {
+#header-component .header-utility-menu__close,
+#header-component .header-utility-menu__close span {
   color: #ffffff !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  mix-blend-mode: normal !important;
+  -webkit-text-fill-color: #ffffff !important;
 }
