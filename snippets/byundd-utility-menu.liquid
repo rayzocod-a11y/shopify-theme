@@ -55,7 +55,8 @@
         <span class="header-utility-menu__number">02</span>
         <span class="header-utility-menu__label">LANGUAGE</span>
 
-        {% form 'localization', id: 'HeaderLanguageForm-' | append: block.id | append: menu_variant %}
+        {% capture lang_form_id %}HeaderLanguageForm-{{ block.id }}-{{ menu_variant }}{% endcapture %}
+{% form 'localization', id: lang_form_id %}
           <select
             name="locale_code"
             aria-label="Choose language"

@@ -93,19 +93,6 @@
   </div>
 {% endcapture %}
 
-{% case variant %}
-  {% when 'mobile' %}
-    <div
-      class="byundd-mobile-menu header-utility-menu"
-      {{ block.shopify_attributes }}
-    >
-      {% render 'byundd-utility-menu',
-        block: block,
-        menu_variant: 'mobile'
-      %}
-      {{ utility_panel }}
-    </div>
-
   {% when 'navigation_bar' %}
     {% if block_settings.navigation_bar == true %}
       {% render 'contrast-override',
