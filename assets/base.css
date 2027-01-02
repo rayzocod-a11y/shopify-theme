@@ -2586,3 +2586,25 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   height: 1.5px;
   background-color: currentColor;
 }
+#header-component .menu-drawer--byundd .menu-drawer__byundd-utility,
+#header-component .menu-drawer--byundd .header-utility-menu,
+#header-component .menu-drawer--byundd .header-utility-menu__panel {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  background: transparent !important;
+  color: #ffffff !important;
+  z-index: auto !important;
+}
+
+#header-component .menu-drawer--byundd .header-utility-menu__trigger {
+  display: none !important;
+}
