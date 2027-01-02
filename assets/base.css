@@ -2636,3 +2636,40 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   stroke: #ffffff !important;
   fill: #ffffff !important;
 }
+/* En-tête transparent en haut de page */
+#header-component:not([data-sticky-state='active']):not([data-sticky-state='scrolled']):not(.is-scrolled):not(.header--scrolled),
+#header-component:not([data-sticky-state='active']):not([data-sticky-state='scrolled']):not(.is-scrolled):not(.header--scrolled) .header__row {
+  background-color: transparent !important;
+  background: transparent !important;
+  color: #ffffff !important;
+  --color-background: transparent;
+  --color-foreground: #ffffff;
+}
+
+/* En-tête noir au scroll (remplace le blanc sticky) */
+#header-component[data-sticky-state='active'],
+#header-component[data-sticky-state='scrolled'],
+#header-component.is-scrolled,
+#header-component.header--scrolled,
+#header-component[data-sticky-state='active'] .header__row,
+#header-component[data-sticky-state='scrolled'] .header__row,
+#header-component.is-scrolled .header__row,
+#header-component.header--scrolled .header__row {
+  background-color: #000000 !important;
+  background: #000000 !important;
+  color: #ffffff !important;
+  --color-background: #000000;
+  --color-foreground: #ffffff;
+}
+
+/* Icônes, liens et logo en blanc dans les deux états */
+#header-component a,
+#header-component button,
+#header-component .header__icon,
+#header-component svg {
+  color: currentColor;
+}
+
+#header-component svg [stroke] {
+  stroke: currentColor;
+}
