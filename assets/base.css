@@ -2565,28 +2565,24 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
   cursor: pointer;
   z-index: 100000;
 }
-/* BYUNDD — MENU PLEIN ÉCRAN SUR MOBILE */
-@media screen and (max-width: 749px) {
-  .header-utility-menu__panel {
-    width: 100vw !important;
-    max-width: 100vw !important;
-  }
-}
-#header-component .header-menu__inner .header-utility-menu.is-open .header-utility-menu__trigger,
-#header-component .header-menu__inner .header-utility-menu .header-utility-menu__trigger[aria-expanded="true"] {
-  color: #ffffff !important;
+.byundd-mobile-menu .header-utility-menu__trigger,
+#header-component[data-menu-style='drawer'] .header-utility-menu__trigger {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  z-index: 20;
 }
 
-#header-component .header-menu__inner .header-utility-menu.is-open .header-utility-menu__trigger span,
-#header-component .header-menu__inner .header-utility-menu .header-utility-menu__trigger[aria-expanded="true"] span {
-  background-color: #ffffff !important;
-  border-color: #ffffff !important;
-}
-/* Masquer l'aperçu produit en bas du tiroir menu mobile */
-.menu-drawer .mega-menu__featured,
-.menu-drawer .menu-drawer__featured-products,
-.menu-drawer .predictive-search,
-.menu-drawer [class*="featured-product"],
-.menu-drawer [class*="product-card"] {
-  display: none !important;
+.byundd-mobile-menu .header-utility-menu__trigger span,
+#header-component[data-menu-style='drawer'] .header-utility-menu__trigger span {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background-color: currentColor;
 }
