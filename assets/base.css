@@ -2608,3 +2608,31 @@ main > .shopify-section:first-child .section:not(.disable-section-top-offset) {
 #header-component .menu-drawer--byundd .header-utility-menu__trigger {
   display: none !important;
 }
+/* Mobile : garder une seule croix (celle du panneau BYUNDD) */
+.menu-drawer--byundd > .menu-drawer__close-button {
+  display: none !important;
+}
+
+/* Mobile : aligner la ligne 02 LANGUAGE comme 01 / 03 / 04 */
+.menu-drawer--byundd .header-utility-menu__item--language,
+.menu-drawer--byundd .header-utility-menu__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.menu-drawer--byundd .header-utility-menu__item--language form,
+.menu-drawer--byundd .header-utility-menu__item--language .localization-form {
+  margin-inline-start: auto;
+  width: auto;
+}
+/* PC & Mobile : croix du panneau BYUNDD toujours blanche */
+#header-component .header-utility-menu__panel .header-utility-menu__close,
+#header-component .header-utility-menu__panel .header-utility-menu__close *,
+#header-component[data-sticky-state] .header-utility-menu__panel .header-utility-menu__close,
+#header-component[data-sticky-state] .header-utility-menu__panel .header-utility-menu__close * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  fill: #ffffff !important;
+}
